@@ -1,61 +1,49 @@
-# 🍷 Zambrana TPV v1.5
+# Zambrana TPV
 
-**Zambrana TPV** es un sistema de gestión de punto de venta (TPV) de última generación, diseñado específicamente para el sector de la hostelería. Esta aplicación es una **PWA (Progressive Web App)** moderna que combina la potencia de un software de escritorio con la versatilidad de una aplicación móvil.
+Punto de venta web para hostelería: mesas, comandas, carta y cobros en una aplicación instalable como PWA.
 
-![Zambrana TPV](logo.png)
+**[Abrir la aplicación](https://andreszambranalinares-stack.github.io/Zambrana-TPV/)**
 
-## 🚀 Características Principales
+## Funciones
 
-### 👥 Gestión Multi-Rol
-El sistema está diseñado para que todo el equipo trabaje en armonía:
-*   **Administrador**: Control total sobre el local, configuración de carta, gestión de empleados y reportes de ventas.
-*   **Camarero (Mobile-First)**: Interfaz optimizada para tomar comandas a pie de mesa con rapidez y precisión.
-*   **Cocinero / Barra**: Panel Kanban en tiempo real para la gestión de producción y tiempos de espera.
+- Vistas para administración, camareros y cocina/barra.
+- Plano de mesas editable y gestión de comandas.
+- Carta con ingredientes, alérgenos y notas de preparación.
+- Datos locales y funcionamiento sin conexión mediante un service worker.
+- Configuración opcional de sincronización en la nube.
 
-### ⚡ Sincronización en Tiempo Real
-Gracias al uso de `BroadcastChannel` y sincronización inteligente de estados, todos los dispositivos están conectados. Cuando la cocina marca un plato como "listo", el camarero recibe una notificación instantánea en su dispositivo.
+## Ejecutar en local
 
-### 📐 Editor de Plano Interactivo
-Configura tu salón de forma visual. El editor **Drag & Drop** permite replicar la distribución exacta de las mesas de tu local para una gestión más intuitiva.
+```sh
+git clone https://github.com/andreszambranalinares-stack/Zambrana-TPV.git
+cd Zambrana-TPV
+```
 
-### 🥗 Control de Alérgenos y Personalización
-Gestión detallada de ingredientes y alérgenos en cada plato, permitiendo añadir notas especiales a la cocina (ej. "sin sal", "poco hecho") de forma sencilla.
+Sirve la carpeta con un servidor HTTP estático y abre `index.html`. No necesita compilación. La instalación como PWA requiere HTTPS o localhost.
 
-### 📱 Experiencia PWA
-*   **Instalable**: Añádela a la pantalla de inicio de tu móvil como una app nativa.
-*   **Offline Support**: Funciona sin conexión gracias a su Service Worker avanzado.
-*   **Ligera**: Sin pesadas dependencias externas, construida con Vanilla JS puro para un rendimiento máximo.
+El parámetro `?demo=1` carga datos de demostración y reinicia el estado local de la aplicación; úsalo en un perfil de navegador de prueba.
 
-## 🛠️ Stack Tecnológico
+## Datos y sincronización
 
-*   **Frontend**: HTML5 Semántico y CSS3 moderno (Custom Properties, Flexbox, Grid).
-*   **Lógica**: JavaScript ES6+ (Módulos, Async/Await).
-*   **Iconografía**: Boxicons.
-*   **Tipografía**: Inter (Google Fonts).
-*   **Persistencia**: LocalStorage & SessionStorage.
-*   **Comunicación**: BroadcastChannel API para multi-tab sync.
+La persistencia local utiliza `localStorage`. `BroadcastChannel` comunica pestañas del mismo origen y navegador; para compartir datos entre dispositivos se necesita configurar el servicio de nube descrito en [la documentación](docs/).
 
-## 💻 Instalación y Despliegue
+## Estructura
 
-El proyecto está diseñado para ser desplegado de forma estática en cualquier servidor (como GitHub Pages, Vercel o Netlify).
+| Ruta | Contenido |
+| --- | --- |
+| `index.html` | Aplicación. |
+| `landing.html` | Presentación del producto. |
+| `js/` | Estado, almacenamiento, vistas y lógica del TPV. |
+| `css/` | Estilos. |
+| `docs/` | Configuración y documentación técnica. |
+| `tests/` | Pruebas automatizadas. |
 
-1.  Clona el repositorio:
-    ```bash
-    git clone https://github.com/tu-usuario/Zambrana-TPV.git
-    ```
-2.  Abre `index.html` en tu navegador o despliega el contenido de la carpeta raíz en tu servidor web.
+## Pruebas
 
-## 🧪 Modo Demo
+Con Node.js instalado:
 
-El sistema incluye un **Modo Demo interactivo** para pruebas y presentaciones. Puedes activarlo añadiendo el parámetro `?demo=1` a la URL:
+```sh
+npm test
+```
 
-`https://tu-dominio.com/index.html?demo=1`
-
-Este modo:
-1.  Limpia los datos previos para asegurar un entorno prístino.
-2.  Carga una configuración de prueba con 5 mesas y empleados de ejemplo.
-3.  Activa un **Tutorial Guiado** que acompaña al usuario por todo el flujo de trabajo profesional.
-
----
-
-Desarrollado con ❤️ para el sector de la hostelería.
+**HTML · CSS · JavaScript · PWA**
